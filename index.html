@@ -1,29 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Random Quote Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
-
 <body>
-  <h1>Random Quote Generator</h1>
+  <div class="container">
+    <h1>Random Quote Generators</h1>
 
-  <section class="card">
-    <blockquote id="quote" class="quote">Click "New Quote" to display a quote.</blockquote>
-    <p id="author" class="author"></p>
-
-    <div class="controls">
-      <button id="new-quote">New Quote</button>
-      <button id="copy-quote">Copy</button>
-      <button id="tweet-quote">Tweet</button>
+    <div class="quote-box">
+      <p class="quote-text" id="quoteText">
+        Click the button to get a quote!
+      </p>
+      <p class="quote-author" id="quoteAuthor"></p>
     </div>
 
-    <div class="meta">
-      <p>Quotes shown: <span id="counter">0</span></p>
+    <p class="quote-counter">
+      Quotes shown: <span id="quoteCounter">0</span>
+    </p>
+
+    <div class="buttons">
+      <button class="btn btn-primary" id="newQuoteBtn">New Quote</button>
+      <button class="btn btn-copy" id="copyBtn" disabled>
+        Copy to Clipboard
+      </button>
+      <button class="btn btn-tweet" disabled>
+        Tweet Quote
+      </button>
     </div>
-  </section>
+
+    <p class="copy-message" id="copyMessage"></p>
+  </div>
 </body>
-
 </html>
