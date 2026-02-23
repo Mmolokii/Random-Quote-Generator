@@ -1,0 +1,130 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  color: #fff;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #e94560;
+}
+
+.quote-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #e94560;
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 20px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.quote-text {
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #eee;
+}
+
+.quote-author {
+  font-size: 1rem;
+  color: #e94560;
+  font-weight: bold;
+}
+
+.quote-counter {
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.quote-counter span {
+  color: #e94560;
+  font-weight: bold;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #c73652;
+  transform: translateY(-2px);
+}
+
+.btn-copy {
+  background: #0f3460;
+  color: #fff;
+}
+
+.btn-copy:hover:not(:disabled) {
+  background: #1a4a8a;
+  transform: translateY(-2px);
+}
+
+.btn-tweet {
+  background: #1da1f2;
+  color: #fff;
+}
+
+.btn-tweet:hover:not(:disabled) {
+  background: #0d8ad6;
+  transform: translateY(-2px);
+}
+
+.copy-message {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #4ecca3;
+  min-height: 20px;
+}
