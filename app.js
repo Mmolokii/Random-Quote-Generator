@@ -73,7 +73,7 @@ let count = 0;
 let currentQuote = null; 
 let previousIndex = -1;
 
-function generateRandomIndex() {
+function getRandomIndex() {
   let currentIndex;
 
   do {
@@ -89,4 +89,42 @@ function showTemporaryMessage(element, message, duration = 2000) {
   setTimeout(() => {
     element.textContent = "";
   }, duration);
+}
+
+function generateNewQuote() {
+  const randomIndex = getRandomIndex(quotes.length);
+  currentQuote = quotes[randomIndex];
+
+  // Update the display
+  quoteText.textContent = `"${currentQuote.text}"`;
+  quoteAuthor.textContent = `— ${currentQuote.author}`;
+
+  // Increment and update counter
+  count++;
+  quoteCounter.textContent = count;
+
+  // Enable action buttons
+  copyBtn.disabled = false;
+  tweetBtn.disabled = false;
+
+  // Clear any existing copy message
+  copyMessage.textContent = "";
+
+  // Add a fade-in animation
+  quoteText.style.opacity = 0;
+  quoteAuthor.style.opacity = 0;
+
+  setTimeout(() => {
+    quoteText.style.opacity = 1;
+    quoteAuthor.style.opacity = 1;
+  }, 50);
+}
+
+function copyQuote() {
+  if (previousIndex == -1) {
+    return; 
+  }
+
+  navigator.clipboard.write(currentQuote.text);
+
 }
