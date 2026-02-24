@@ -1,0 +1,92 @@
+const quotes = [
+  {
+    text: "The only way to do great work is to love what you do.",
+    author: "Steve Jobs",
+  },
+  {
+    text: "Innovation distinguishes between a leader and a follower.",
+    author: "Steve Jobs",
+  },
+  {
+    text: "Life is what happens when you're busy making other plans.",
+    author: "John Lennon",
+  },
+  {
+    text: "The future belongs to those who believe in the beauty of their dreams.",
+    author: "Eleanor Roosevelt",
+  },
+  {
+    text: "It is during our darkest moments that we must focus to see the light.",
+    author: "Aristotle",
+  },
+  {
+    text: "The only impossible journey is the one you never begin.",
+    author: "Tony Robbins",
+  },
+  {
+    text: "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    author: "Winston Churchill",
+  },
+  {
+    text: "Believe you can and you're halfway there.",
+    author: "Theodore Roosevelt",
+  },
+  {
+    text: "In the middle of every difficulty lies opportunity.",
+    author: "Albert Einstein",
+  },
+  {
+    text: "It does not matter how slowly you go as long as you do not stop.",
+    author: "Confucius",
+  },
+  {
+    text: "Everything you've ever wanted is on the other side of fear.",
+    author: "George Addair",
+  },
+  {
+    text: "Do what you can, with what you have, where you are.",
+    author: "Theodore Roosevelt",
+  },
+  {
+    text: "Act as if what you do makes a difference. It does.",
+    author: "William James",
+  },
+  {
+    text: "What we achieve inwardly will change outer reality.",
+    author: "Plutarch",
+  },
+  {
+    text: "The best time to plant a tree was 20 years ago. The second best time is now.",
+    author: "Chinese Proverb",
+  },
+];
+
+const quoteText = document.getElementById("quoteText");
+const quoteAuthor = document.getElementById("quoteAuthor");
+const quoteCounter = document.getElementById("quoteCounter");
+const newQuoteBtn = document.getElementById("newQuoteBtn");
+const copyBtn = document.getElementById("copyBtn");
+const tweetBtn = document.getElementById("tweetBtn");
+const copyMessage = document.getElementById("copyMessage");
+
+let count = 0; 
+let currentQuote = null; 
+let previousIndex = -1;
+
+function generateRandomIndex() {
+  let currentIndex;
+
+  do {
+    currentIndex = Math.floor(Math.random() * quotes.length);
+  } while (currentIndex == previousIndex);
+
+  return currentIndex;
+}
+
+function showTemporaryMessage(element, message, duration = 2000) {
+  element.textContent = message;
+
+  setTimeout(() => {
+    element.textContent = "";
+  }, duration);
+}
