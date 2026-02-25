@@ -162,3 +162,17 @@ function tweetQuote() {
 
   window.open(twitterUrl, "_blank");
 }
+
+newQuoteBtn.addEventListener("click", generateNewQuote);
+copyBtn.addEventListener("click", copyToClipboard);
+tweetBtn.addEventListener("click", tweetQuote);
+
+// Allow spacebar or Enter to generate new quote
+document.addEventListener("keydown", (event) => {
+  if (event.code === "Space" || event.code === "Enter") {
+    // Prevent triggering if user is focused on a button
+    if (document.activateElement.tagName !== "BUTTON") {
+      event.preventDefault();
+    }
+  }
+});
