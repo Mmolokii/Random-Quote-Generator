@@ -120,11 +120,36 @@ function generateNewQuote() {
   }, 50);
 }
 
-function copyQuote() {
-  if (previousIndex == -1) {
-    return; 
+function copyToClipboard() {
+  if(!currentQuote) return;
+
+  const textToCopy = `"${currentQuote.text}" ${currentQuote.author}`;
+
+  navigator.clipboard
+    .writeText(textToCopy)
+    .then(() => {
+      showTemporaryMessage(copyMessage, "Copied to clipboard!");
+  })
+  .catch(() => {
+    // Fallback for older browsers
+    fallbackCopy(textToCopy);
+  });
+}
+
+function fallbackCopy(text) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  document.body.appendChild(textArea);
+  textArea.select();
+
+  try {
+    document.execCommand("copy");
+    showTemporaryMessage(copyMessage, "Copied to clipboard!");
+  } catch (err) {
+    showTemporaryMessage(copyMessage, "Failed to copy.")
   }
 
-  navigator.clipboard.write(currentQuote.text);
-
+  document.body.removeChild(textArea);
 }
