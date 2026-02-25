@@ -128,3 +128,32 @@ h1 {
   color: #4ecca3;
   min-height: 20px;
 }
+
+/* Fade transition for quotes */
+.quote-text,
+.quote-author {
+  transition: opacity 0.3s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .container {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .quote-text {
+    font-size: 1.1rem;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}

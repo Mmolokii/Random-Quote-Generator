@@ -173,6 +173,7 @@ document.addEventListener("keydown", (event) => {
     // Prevent triggering if user is focused on a button
     if (document.activateElement.tagName !== "BUTTON") {
       event.preventDefault();
+      generateNewQuote();
     }
   }
 });
