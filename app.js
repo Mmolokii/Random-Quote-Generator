@@ -73,14 +73,15 @@ let count = 0;
 let currentQuote = null; 
 let previousIndex = -1;
 
-function getRandomIndex() {
-  let currentIndex;
+function getRandomIndex(arrayLength) {
+  let randomIndex;
 
   do {
-    currentIndex = Math.floor(Math.random() * quotes.length);
-  } while (currentIndex == previousIndex);
+    randomIndex = Math.floor(Math.random() * arrayLength);
+  } while (randomIndex === previousIndex && arrayLength > 1);
 
-  return currentIndex;
+  previousIndex = randomIndex;
+  return randomIndex;
 }
 
 function showTemporaryMessage(element, message, duration = 2000) {
