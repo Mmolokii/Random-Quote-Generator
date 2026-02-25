@@ -124,7 +124,7 @@ function generateNewQuote() {
 function copyToClipboard() {
   if(!currentQuote) return;
 
-  const textToCopy = `"${currentQuote.text}" ${currentQuote.author}`;
+const textToCopy = `"${currentQuote.text}" — ${currentQuote.author}`;
 
   navigator.clipboard
     .writeText(textToCopy)
@@ -149,7 +149,7 @@ function fallbackCopy(text) {
     document.execCommand("copy");
     showTemporaryMessage(copyMessage, "Copied to clipboard!");
   } catch (err) {
-    showTemporaryMessage(copyMessage, "Failed to copy.")
+    showTemporaryMessage(copyMessage, "Failed to copy.");
   }
 
   document.body.removeChild(textArea);
@@ -158,8 +158,8 @@ function fallbackCopy(text) {
 function tweetQuote() {
   if (!currentQuote) return;
 
-  const tweetText = `"${currentQuote.text}" - ${currentQuote.author}`;
-  const twitterUrl = `https://twitter.com/intent//tweet?text=${encodeURIComponent(tweetText)}`;
+  const tweetText = `"${currentQuote.text}" — ${currentQuote.author}`;
+  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}`;
 
   window.open(twitterUrl, "_blank");
 }
@@ -172,7 +172,7 @@ tweetBtn.addEventListener("click", tweetQuote);
 document.addEventListener("keydown", (event) => {
   if (event.code === "Space" || event.code === "Enter") {
     // Prevent triggering if user is focused on a button
-    if (document.activateElement.tagName !== "BUTTON") {
+    if (document.activeElement.tagName !== "BUTTON") {
       event.preventDefault();
       generateNewQuote();
     }
