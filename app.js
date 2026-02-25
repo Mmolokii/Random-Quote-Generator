@@ -153,3 +153,12 @@ function fallbackCopy(text) {
 
   document.body.removeChild(textArea);
 }
+
+function tweetQuote() {
+  if (!currentQuote) return;
+
+  const tweetText = `"${currentQuote.text}" - ${currentQuote.author}`;
+  const twitterUrl = `https://twitter.com/intent//tweet?text=${encodeURIComponent(tweetText)}`;
+
+  window.open(twitterUrl, "_blank");
+}
